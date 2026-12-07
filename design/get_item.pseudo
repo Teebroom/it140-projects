@@ -9,25 +9,90 @@
 
 START get_item
 
-    # TODO 1: Identify the information the get-item process needs.
-    # Consider the current room, item in that room, and player's inventory.
+    SET current_room TO player's current room
 
-    # TODO 2: Prompt for and receive the player's get-item command.
+    SET room_item TO item located in current_room
 
-    # TODO 3: Validate whether the requested item is available in the current
-    # room. Show the decision clearly.
+    OUTPUT "You are currently in the " + current_room + "."
 
-    # TODO 4: Describe what happens when the item request is valid.
-    # Include the inventory update and player output.
+    IF current_room HAS AN ITEM THEN
 
-    # TODO 5: Describe what happens when the item request is invalid.
-    # Include the output the player should receive.
+        OUTPUT "Enter the name of the item you want to collect:"
+        INPUT requested_item
 
-    # TODO 6: Show how the process returns to or continues the larger gameplay
-    # loop after the command is handled.
+        SET requested_item TO lowercase(requested_item)
+
+        IF requested_item MATCHES room_item THEN
+
+            IF requested_item IS NOT IN inventory THEN
+
+                ADD requested_item TO inventory
+
+                REMOVE room_item FROM current_room
+
+                OUTPUT "You successfully collected the " + requested_item + "!"
+                OUTPUT "The item has been added to your inventory."
+
+                OUTPUT "Your inventory now contains:"
+                OUTPUT inventory
+
+                IF inventory CONTAINS ALL SIX ITEMS THEN
+
+                    OUTPUT "Congratulations! You collected all six items!"
+                    OUTPUT "Now find the Laboratory to face the Mad Scientist."
+
+                END IF
+
+            ELSE
+
+                OUTPUT "That item is not in this room."
+                OUTPUT "Please enter the correct item name."
+
+            END IF
+
+        ELSE
+
+            IF current_room IS "Entrance Hall" THEN
+
+                OUTPUT "There are no items in the starting room."
+
+            ELSE IF current_room IS "Laboratory" THEN
+
+                OUTPUT "There are no items in the villain's room."
+
+            ELSE
+
+                OUTPUT "There are no more items available in this room."
+
+            END IF
+
+    END IF
 
 END get_item
 
 
-# References
+MAIN GAMEPLAY LOOP
 
+    WHILE game_status IS "PLAYING"    
+
+        OUTPUT "Enter your command: move or get"
+
+        INPUT player_command
+
+        IF player_command IS "move" THEN
+
+            CALL move
+
+        ELSE IF player_command IS "get" THEN
+
+            CALL get_item
+
+        ELSE
+
+            OUTPUT "Invalid command. Enter move or get."
+
+        END IF
+
+    END WHILE
+
+END GAME LOOP
