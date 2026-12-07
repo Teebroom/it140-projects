@@ -7,19 +7,63 @@
 # Write pseudocode, not Python code. Use clear indentation and course-appropriate
 # keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+START move
 
-# TODO 2: Prompt for and receive the player's movement command.
+  SET current_room TO player's current room
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+  SET movement_options TO north, south, east, west
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+  OUTPUT current_room
+  OUTPUT "Which direction would you like to move?"
+  OUTPUT "Enter north, south, east, or west."
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+  INPUT player_direction
+  SET player_direction TO lowercase(player_direction)
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+  IF player_direction IS NOT IN movement_options THEN
+     OUTPUT "Invalid direction. Please enter north, south, east, or west."
+
+   ELSE
+
+  IF player_direction IS CONNECTED TO ANOTHER ROOM FROM current_room THEN
+
+      SET next_room TO room connected in player_direction
+
+      SET current_room TO next_room
+
+      OUTPUT "You moved to the " + current_room + "."
+
+      IF current_room IS "Laboratory" THEN
+
+              IF inventory CONTAINS ALL SIX ITEMS THEN
+
+                OUTPUT "You collected all six items!"
+                OUTPUT "You defeated the Mad Scientist!"
+                OUTPUT "Congratulations! You win!"
+                SET game_status TO "WON"
+
+            ELSE
+
+                OUTPUT "The Mad Scientist caught you!"
+                OUTPUT "You did not collect all six items."
+                OUTPUT "GAME OVER!"
+                SET game_status TO "LOST"
+
+            END IF
+
+        ELSE
+
+            OUTPUT "You are now in the " + current_room + "."
+
+        END IF
+
+    ELSE
+
+        OUTPUT "You cannot move in that direction."
+        OUTPUT "Please choose another direction."
+
+    END IF
+
+  END IF
+
+END move
